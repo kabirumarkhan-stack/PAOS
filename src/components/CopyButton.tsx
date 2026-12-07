@@ -33,12 +33,12 @@ export function CopyButton({
     size === 'sm' ? 'px-2.5 py-1.5 text-xs gap-1.5' : 'px-3.5 py-2 text-xs sm:text-sm gap-2';
 
   const variantClasses = copied
-    ? 'bg-emerald-600 text-white border-emerald-600'
+    ? 'bg-emerald-600 text-white border-emerald-500'
     : variant === 'primary'
-      ? 'bg-blue-700 text-white border-blue-700 hover:bg-blue-800'
+      ? 'bg-blue-600 text-white border-blue-500 hover:bg-blue-500'
       : variant === 'dark'
-        ? 'bg-slate-800 text-slate-100 border-slate-700 hover:bg-slate-700'
-        : 'bg-white text-stone-800 border-stone-300 hover:bg-stone-100';
+        ? 'bg-zinc-900 text-zinc-100 border-zinc-700 hover:bg-zinc-800'
+        : 'bg-zinc-800 text-zinc-100 border-zinc-700 hover:bg-zinc-700';
 
   return (
     <button

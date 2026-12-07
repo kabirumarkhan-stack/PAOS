@@ -65,7 +65,6 @@ export function App() {
     const match = findProgramByQuestionNumber(qNum);
     if (!match) return;
 
-    // Ensure the target card is currently visible in the filtered list
     setSearchQuery('');
     setSelectedCategory('All');
 
@@ -80,19 +79,19 @@ export function App() {
   }
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#f6f6f3] text-stone-900">
+    <div className="min-h-[100dvh] flex flex-col bg-[#0b0d12] text-zinc-100">
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-zinc-800 bg-[#0f131b]/95 backdrop-blur-md">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-9 w-9 rounded-lg bg-stone-900 text-white flex items-center justify-center shrink-0">
+            <div className="h-9 w-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
               <Terminal size={18} weight="bold" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-sm sm:text-base font-bold tracking-tight text-stone-900 truncate">
+              <h1 className="text-sm sm:text-base font-bold tracking-tight text-zinc-100 truncate">
                 PAOS Practical Hub
               </h1>
-              <p className="text-[11px] sm:text-xs text-stone-500 truncate">
+              <p className="text-[11px] sm:text-xs text-zinc-400 truncate">
                 Nov 2026 Exam Set &middot; Q1&ndash;Q30 (21 Programs)
               </p>
             </div>
@@ -102,9 +101,9 @@ export function App() {
             <button
               type="button"
               onClick={() => setShowPortModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-300 bg-white text-xs font-medium text-stone-800 hover:bg-stone-100 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-700 bg-zinc-800/90 text-xs font-medium text-zinc-100 hover:bg-zinc-700 active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
             >
-              <Broadcast size={15} weight="bold" className="text-blue-700" aria-hidden="true" />
+              <Broadcast size={15} weight="bold" className="text-blue-400" aria-hidden="true" />
               <span className="hidden sm:inline">Port Forward Guide</span>
               <span className="sm:hidden">Deploy URL</span>
             </button>
@@ -113,14 +112,17 @@ export function App() {
       </header>
 
       {/* Search, Categories & Q1-Q30 Jump Strip */}
-      <section className="border-b border-stone-200 bg-white">
+      <section className="border-b border-zinc-800 bg-[#10141d]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-sm text-stone-700 leading-relaxed max-w-2xl">
-                Copy any <strong>problem statement</strong>, <strong>source code</strong>,{' '}
-                <strong>AWK data file</strong>, or <strong>gcc/bash command</strong> in one click.
-                Questions <strong>22&ndash;30</strong> repeat <strong>Q1&ndash;Q9</strong>.
+              <p className="text-sm text-zinc-300 leading-relaxed max-w-2xl">
+                Copy any <strong className="text-zinc-100">problem statement</strong>,{' '}
+                <strong className="text-zinc-100">source code</strong>,{' '}
+                <strong className="text-zinc-100">AWK data file</strong>, or{' '}
+                <strong className="text-zinc-100">gcc/bash command</strong> in one click. Questions{' '}
+                <strong className="text-zinc-100">22&ndash;30</strong> repeat{' '}
+                <strong className="text-zinc-100">Q1&ndash;Q9</strong>.
               </p>
             </div>
 
@@ -132,7 +134,7 @@ export function App() {
               <MagnifyingGlass
                 size={16}
                 weight="bold"
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -141,14 +143,14 @@ export function App() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search Q#, algorithm, pthread, awk..."
-                className="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-stone-300 bg-stone-50 text-stone-900 placeholder:text-stone-500 focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
+                className="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-zinc-700 bg-[#0b0d12] text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-800 cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-100 cursor-pointer"
                 >
                   <X size={15} weight="bold" />
                 </button>
@@ -167,8 +169,8 @@ export function App() {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-stone-900 text-white border-stone-900'
-                      : 'bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100'
+                      ? 'bg-blue-600 text-white border-blue-500'
+                      : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:bg-zinc-800 hover:text-zinc-100'
                   }`}
                 >
                   {category}
@@ -180,10 +182,10 @@ export function App() {
           {/* Quick Jump Q1-Q30 */}
           <div className="pt-1">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
                 Quick Jump (Q1 &ndash; Q30)
               </span>
-              <span className="text-[11px] text-stone-500">
+              <span className="text-[11px] text-zinc-400">
                 Q22&ndash;Q30 share programs with Q1&ndash;Q9
               </span>
             </div>
@@ -204,10 +206,10 @@ export function App() {
                     }
                     className={`px-2 py-1 rounded text-xs font-mono font-medium border transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-blue-700 text-white border-blue-700'
+                        ? 'bg-blue-600 text-white border-blue-500'
                         : isRepeat
-                          ? 'bg-stone-100 text-stone-600 border-stone-200 hover:border-stone-400 hover:text-stone-900'
-                          : 'bg-white text-stone-800 border-stone-300 hover:border-blue-600 hover:text-blue-700'
+                          ? 'bg-zinc-900/70 text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-zinc-100'
+                          : 'bg-[#161b26] text-zinc-200 border-zinc-700 hover:border-blue-500 hover:text-blue-300'
                     }`}
                   >
                     Q{qNum}
@@ -223,16 +225,16 @@ export function App() {
       <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-6 lg:py-8">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* Desktop Sticky Index Sidebar */}
-          <aside className="hidden lg:block w-72 shrink-0 sticky top-24 rounded-xl border border-stone-200 bg-white overflow-hidden">
-            <div className="px-4 py-3 border-b border-stone-200 bg-stone-50/80 flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-stone-600">
+          <aside className="hidden lg:block w-72 shrink-0 sticky top-24 rounded-xl border border-zinc-800 bg-[#12161f] overflow-hidden">
+            <div className="px-4 py-3 border-b border-zinc-800 bg-[#161b26] flex items-center justify-between">
+              <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
                 Program Index
               </span>
-              <span className="text-xs font-mono text-stone-500">{PAOS_PROGRAMS.length} files</span>
+              <span className="text-xs font-mono text-zinc-400">{PAOS_PROGRAMS.length} files</span>
             </div>
             <nav
               aria-label="Program list"
-              className="max-h-[calc(100dvh-11rem)] overflow-y-auto divide-y divide-stone-100"
+              className="code-scroll max-h-[calc(100dvh-11rem)] overflow-y-auto divide-y divide-zinc-800/80"
             >
               {PAOS_PROGRAMS.map((program) => (
                 <button
@@ -242,24 +244,24 @@ export function App() {
                     clearFilters();
                     window.setTimeout(() => scrollToProgram(program.id), 30);
                   }}
-                  className={`w-full text-left px-3.5 py-2.5 hover:bg-stone-50 transition-colors cursor-pointer flex items-start justify-between gap-2 ${
-                    highlightedId === program.id ? 'bg-blue-50/80' : ''
+                  className={`w-full text-left px-3.5 py-2.5 hover:bg-zinc-800/60 transition-colors cursor-pointer flex items-start justify-between gap-2 ${
+                    highlightedId === program.id ? 'bg-blue-600/15' : ''
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-mono font-semibold text-stone-900">
+                      <span className="text-xs font-mono font-semibold text-zinc-100">
                         {program.questionLabel}
                       </span>
                       {program.requiresPthread && (
-                        <span className="text-[10px] font-mono px-1 rounded bg-rose-50 text-rose-700 border border-rose-200">
+                        <span className="text-[10px] font-mono px-1 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">
                           pthread
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-stone-600 truncate mt-0.5">{program.shortTitle}</p>
+                    <p className="text-xs text-zinc-400 truncate mt-0.5">{program.shortTitle}</p>
                   </div>
-                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-stone-100 text-stone-600 shrink-0 mt-0.5">
+                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0 mt-0.5">
                     {program.language}
                   </span>
                 </button>
@@ -270,10 +272,10 @@ export function App() {
           {/* Program Cards Feed */}
           <div className="flex-1 min-w-0 w-full space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-600">
-                <Code size={16} weight="bold" className="text-stone-500" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-zinc-400">
+                <Code size={16} weight="bold" className="text-zinc-400" aria-hidden="true" />
                 <span>
-                  Showing <strong className="text-stone-900">{filteredPrograms.length}</strong> of{' '}
+                  Showing <strong className="text-zinc-100">{filteredPrograms.length}</strong> of{' '}
                   {PAOS_PROGRAMS.length} programs
                 </span>
               </div>
@@ -282,7 +284,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-xs font-medium text-blue-700 hover:text-blue-800 underline underline-offset-2 cursor-pointer"
+                  className="text-xs font-medium text-blue-400 hover:text-blue-300 underline underline-offset-2 cursor-pointer"
                 >
                   Reset filters
                 </button>
@@ -290,20 +292,21 @@ export function App() {
             </div>
 
             {filteredPrograms.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 bg-white p-10 text-center space-y-3">
-                <p className="text-base font-semibold text-stone-900">
+              <div className="rounded-xl border border-zinc-800 bg-[#12161f] p-10 text-center space-y-3">
+                <p className="text-base font-semibold text-zinc-100">
                   No programs matched &ldquo;{searchQuery}&rdquo;
                 </p>
-                <p className="text-sm text-stone-600">
-                  Try searching by question number (e.g. <code className="font-mono">Q14</code>),
-                  algorithm (<code className="font-mono">Banker</code>,{' '}
-                  <code className="font-mono">SRTF</code>, <code className="font-mono">LRU</code>),
-                  or <code className="font-mono">awk</code>.
+                <p className="text-sm text-zinc-400">
+                  Try searching by question number (e.g. <code className="font-mono text-zinc-200">Q14</code>),
+                  algorithm (<code className="font-mono text-zinc-200">Banker</code>,{' '}
+                  <code className="font-mono text-zinc-200">SRTF</code>,{' '}
+                  <code className="font-mono text-zinc-200">LRU</code>), or{' '}
+                  <code className="font-mono text-zinc-200">awk</code>.
                 </p>
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex items-center px-4 py-2 rounded-md bg-stone-900 text-white text-xs font-medium hover:bg-stone-800 cursor-pointer"
+                  className="inline-flex items-center px-4 py-2 rounded-md bg-blue-600 text-white text-xs font-medium hover:bg-blue-500 cursor-pointer"
                 >
                   Show All Programs
                 </button>
@@ -324,16 +327,16 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-stone-200 bg-white mt-10">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <footer className="border-t border-zinc-800 bg-[#0f131b] mt-10">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
           <p>
             PAOS Practical Exam Workshop Portal &middot; Compile threaded C programs with{' '}
-            <code className="font-mono text-stone-800">-pthread</code>
+            <code className="font-mono text-zinc-200">-pthread</code>
           </p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-stone-200 bg-stone-50 text-stone-700 hover:bg-stone-100 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-700 cursor-pointer"
           >
             <ArrowUp size={13} weight="bold" aria-hidden="true" />
             <span>Back to top</span>

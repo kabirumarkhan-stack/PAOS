@@ -7,12 +7,12 @@ import {
   Terminal,
   X,
 } from '@phosphor-icons/react';
-import { PAOS_PROGRAMS, PROGRAM_CATEGORIES, findProgramByQuestionNumber } from './data/programs';
+import { DSA_PROGRAMS, DSA_CATEGORIES, findDsaProgramByQuestionNumber } from './data/dsaPrograms';
 import type { ProgramCategory } from './types/program';
 import { ProgramCard } from './components/ProgramCard';
 import { PortForwardModal } from './components/PortForwardModal';
 
-const ALL_QUESTIONS = Array.from({ length: 30 }, (_, i) => i + 1);
+const ALL_QUESTIONS = Array.from({ length: 25 }, (_, i) => i + 1);
 
 export function App() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -23,7 +23,7 @@ export function App() {
   const filteredPrograms = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return PAOS_PROGRAMS.filter((program) => {
+    return DSA_PROGRAMS.filter((program) => {
       if (selectedCategory !== 'All' && program.category !== selectedCategory) {
         return false;
       }
@@ -62,7 +62,7 @@ export function App() {
   }
 
   function handleJumpToQuestion(qNum: number) {
-    const match = findProgramByQuestionNumber(qNum);
+    const match = findDsaProgramByQuestionNumber(qNum);
     if (!match) return;
 
     setSearchQuery('');
@@ -89,10 +89,10 @@ export function App() {
             </div>
             <div className="min-w-0">
               <h1 className="text-sm sm:text-base font-bold tracking-tight text-zinc-100 truncate">
-                PAOS Practical Hub
+                DSA Lab
               </h1>
               <p className="text-[11px] sm:text-xs text-zinc-400 truncate">
-                Nov 2026 Exam Set &middot; Q1&ndash;Q30 (21 Programs)
+                Session 2 &middot; Q1&ndash;Q25 C Programs
               </p>
             </div>
           </div>
@@ -111,18 +111,14 @@ export function App() {
         </div>
       </header>
 
-      {/* Search, Categories & Q1-Q30 Jump Strip */}
+      {/* Search, Categories & Q1-Q25 Jump Strip */}
       <section className="border-b border-zinc-800 bg-[#10141d]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-sm text-zinc-300 leading-relaxed max-w-2xl">
-                Copy any <strong className="text-zinc-100">problem statement</strong>,{' '}
-                <strong className="text-zinc-100">source code</strong>,{' '}
-                <strong className="text-zinc-100">AWK data file</strong>, or{' '}
-                <strong className="text-zinc-100">gcc/bash command</strong> in one click. Questions{' '}
-                <strong className="text-zinc-100">22&ndash;30</strong> repeat{' '}
-                <strong className="text-zinc-100">Q1&ndash;Q9</strong>.
+                Browse <strong className="text-zinc-100">25 DSA solutions</strong>, copy complete C
+                source, download any program, and compile it with the provided command.
               </p>
             </div>
 
@@ -142,7 +138,7 @@ export function App() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search Q#, algorithm, pthread, awk..."
+                placeholder="Search Q#, stack, AVL, graph..."
                 className="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-zinc-700 bg-[#0b0d12] text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               />
               {searchQuery && (
@@ -160,7 +156,7 @@ export function App() {
 
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {PROGRAM_CATEGORIES.map((category) => {
+            {DSA_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
               return (
                 <button
@@ -179,20 +175,20 @@ export function App() {
             })}
           </div>
 
-          {/* Quick Jump Q1-Q30 */}
+          {/* Quick Jump Q1-Q25 */}
           <div className="pt-1">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                Quick Jump (Q1 &ndash; Q30)
+                Quick Jump (Q1 &ndash; Q25)
               </span>
               <span className="text-[11px] text-zinc-400">
-                Q22&ndash;Q30 share programs with Q1&ndash;Q9
+                25 lab programs
               </span>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {ALL_QUESTIONS.map((qNum) => {
-                const target = findProgramByQuestionNumber(qNum);
-                const isRepeat = qNum >= 22;
+                const target = findDsaProgramByQuestionNumber(qNum);
+                const isRepeat = false;
                 const isActive = target && highlightedId === target.id;
                 return (
                   <button
@@ -230,13 +226,13 @@ export function App() {
               <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
                 Program Index
               </span>
-              <span className="text-xs font-mono text-zinc-400">{PAOS_PROGRAMS.length} files</span>
+              <span className="text-xs font-mono text-zinc-400">{DSA_PROGRAMS.length} files</span>
             </div>
             <nav
               aria-label="Program list"
               className="code-scroll max-h-[calc(100dvh-11rem)] overflow-y-auto divide-y divide-zinc-800/80"
             >
-              {PAOS_PROGRAMS.map((program) => (
+              {DSA_PROGRAMS.map((program) => (
                 <button
                   key={program.id}
                   type="button"
@@ -276,7 +272,7 @@ export function App() {
                 <Code size={16} weight="bold" className="text-zinc-400" aria-hidden="true" />
                 <span>
                   Showing <strong className="text-zinc-100">{filteredPrograms.length}</strong> of{' '}
-                  {PAOS_PROGRAMS.length} programs
+                  {DSA_PROGRAMS.length} programs
                 </span>
               </div>
 
@@ -298,10 +294,9 @@ export function App() {
                 </p>
                 <p className="text-sm text-zinc-400">
                   Try searching by question number (e.g. <code className="font-mono text-zinc-200">Q14</code>),
-                  algorithm (<code className="font-mono text-zinc-200">Banker</code>,{' '}
-                  <code className="font-mono text-zinc-200">SRTF</code>,{' '}
-                  <code className="font-mono text-zinc-200">LRU</code>), or{' '}
-                  <code className="font-mono text-zinc-200">awk</code>.
+                  algorithm (<code className="font-mono text-zinc-200">stack</code>,{' '}
+                  <code className="font-mono text-zinc-200">AVL</code>,{' '}
+                  <code className="font-mono text-zinc-200">Dijkstra</code>).
                 </p>
                 <button
                   type="button"
@@ -330,8 +325,8 @@ export function App() {
       <footer className="border-t border-zinc-800 bg-[#0f131b] mt-10">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
           <p>
-            PAOS Practical Exam Workshop Portal &middot; Compile threaded C programs with{' '}
-            <code className="font-mono text-zinc-200">-pthread</code>
+            PAOS DSA Lab Workshop &middot; Compile C programs with{' '}
+            <code className="font-mono text-zinc-200">gcc</code>
           </p>
           <button
             type="button"

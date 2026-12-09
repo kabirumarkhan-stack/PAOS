@@ -4,7 +4,13 @@ export type ProgramCategory =
   | 'CPU Scheduling'
   | 'Synchronization'
   | 'AWK Scripts'
-  | 'Shell Scripts';
+  | 'Shell Scripts'
+  | 'Stacks'
+  | 'Queues'
+  | 'Linked Lists'
+  | 'Trees'
+  | 'AVL Trees'
+  | 'Graphs';
 
 export type CodeLanguage = 'c' | 'awk' | 'bash';
 
